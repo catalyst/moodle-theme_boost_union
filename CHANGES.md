@@ -6,6 +6,14 @@ Changes
 
 ### Unreleased
 
+* 2026-12-06 - Bugfix: Raise the required Moodle core version, as the 'locked' language string which is used for the lock icon in the course index since the adoption of MDL-88948 in #1405 does not exist in older Moodle core releases and the icon got '[[locked]]' as alternative text there, resolves #1517.\
+               Please note: This change raises Boost Union's required Moodle core version to 4.5.14.
+* 2026-12-05 - Cleanup: Remove leftovers from backports of features which do not exist on Moodle 4.5: an unused import of the non-existing coursesettings class, the unused 'bycapability' language string and a code comment describing the Moodle 5.0 implementation of the activity purpose colors. Additionally, use the same alert class for the intro notifications on the SCSS snippets and recommendations pages as on the other settings pages, resolves #1516.
+* 2026-12-05 - Bugfix: Replace Bootstrap 5 classes which slipped in with backports and which do not exist on Moodle 4.5 with their Bootstrap 4 counterparts, as screen reader texts were shown visibly, the status badge of recommendations to be checked was not colored and the buttons on the settings overview page were not stretched otherwise, resolves #1515.
+
+### v4.5-r55
+
+* 2026-12-05 - Bugfix: Draw the dividers between the static page links in the footnote on the link itself instead of on the surrounding flex item, as the dividers were stretched to the full line height and the last link kept a trailing divider otherwise. Additionally, lighten the dividers again like it was done in #1375 for Moodle 5.0 and newer, resolves #1512.
 * 2026-11-29 - Bugfix: Smart menu items of type 'Dynamic courses' listed the site home course (named like the site) as a course if it matched the configured conditions (e.g. with the date range 'Present'), resolves #958
 
 ### v4.5-r54
