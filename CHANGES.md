@@ -6,6 +6,16 @@ Changes
 
 ### Unreleased
 
+* 2026-12-13 - Glitch: The static cache for the overridden favicon, logo and compact logo in the renderer did not remember a negative result, so the check for a flavour or MWP tenant branding override was repeated with every call. The static cache for the flavour record which is used during the SCSS generation did not remember a missing flavour either and was not keyed by the flavour ID, resolves #1534.
+* 2026-12-13 - Glitch: The (non-compact) logo of a flavour could not be served as the logo URL lacked the size path segment which is expected when the file is served, resolves #1532.
+* 2026-12-13 - Improvement: Use Boost Union's own strings for the logo and compact logo labels in the flavour edit form and fix the help text of the compact logo there, resolves #1530.
+
+### v4.5-r56
+
+* 2026-12-13 - Bugfix: Moodle Workplace™ was not detected if the admin directory of the Moodle instance had been renamed with $CFG->admin
+* 2026-12-10 - Bugfix: Show the sticky footer of Moodle core (and the drawer toggles and footer buttons above it) above the smart menu bottom bar on small screens instead of behind it, resolves #438.
+* 2026-12-05 - Bugfix: Position and size all page elements below the navbar (drawers, message drawer, sticky headers, popovers and editor dialogs) correctly when the smart menu menu bar is shown, and verify this with Behat tests, resolves #816, #817, #870, #879, #899, #957, #1078, #1109.
+* 2026-12-11 - Bugfix: The recommendation details modal escaped HTML in recommendation descriptions, so line breaks and links (e.g. in the MWP extension recommendation) were shown as raw markup, resolves #1526.
 * 2026-12-08 - Bugfix: Pages with the maintenance layout (e.g. the "New settings" page during an upgrade) missed the end-of-body JavaScript, so colour pickers kept spinning there, resolves #1521.
 * 2026-12-06 - Bugfix: Raise the required Moodle core version, as the 'locked' language string which is used for the lock icon in the course index since the adoption of MDL-88948 in #1405 does not exist in older Moodle core releases and the icon got '[[locked]]' as alternative text there, resolves #1517.\
                Please note: This change raises Boost Union's required Moodle core version to 4.5.14.

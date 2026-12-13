@@ -82,8 +82,12 @@ class core_renderer extends core_renderer_intermediate {
         // multiple times during a page output.
         static $hasoverriddenfavicon, $overriddenfaviconurl;
 
+        // Remember if the overridden favicon has already been checked in a previous run of this function.
+        // This has to be a strict comparison as the check might have had a negative result as well.
+        $alreadychecked = ($hasoverriddenfavicon !== null);
+
         // If the overridden favicon has already been checked.
-        if ($hasoverriddenfavicon != null) {
+        if ($alreadychecked == true) {
             // If there is an overridden favicon.
             if ($hasoverriddenfavicon == true) {
                 // Directly return the overridden favicon.
@@ -123,11 +127,16 @@ class core_renderer extends core_renderer_intermediate {
                     // Remember this fact for subsequent runs of this function.
                     $hasoverriddenfavicon = false;
                 }
+
+                // Otherwise, if no flavour applies to this page.
+            } else {
+                // Remember this fact for subsequent runs of this function.
+                $hasoverriddenfavicon = false;
             }
         }
 
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
+        // If the overridden image has not been checked yet and if we are on MWP.
+        if ($alreadychecked == false && \theme_boost_union\local\mwp::extension_present() == true) {
             // Call the BU MWP class method only if the class and method exist.
             if (
                 class_exists('\\local_boost_union_mwp\\local\\branding') &&
@@ -182,8 +191,12 @@ class core_renderer extends core_renderer_intermediate {
         // multiple times during a page output.
         static $hasoverriddenlogo, $overriddenlogourl;
 
+        // Remember if the overridden logo has already been checked in a previous run of this function.
+        // This has to be a strict comparison as the check might have had a negative result as well.
+        $alreadychecked = ($hasoverriddenlogo !== null);
+
         // If the overridden logo has already been checked.
-        if ($hasoverriddenlogo != null) {
+        if ($alreadychecked == true) {
             // If there is an overridden logo.
             if ($hasoverriddenlogo == true) {
                 // Directly return the overridden logo.
@@ -204,13 +217,28 @@ class core_renderer extends core_renderer_intermediate {
                     // Remember this fact for subsequent runs of this function.
                     $hasoverriddenlogo = true;
 
+                    // If the flavour logo is a SVG image, do not add a size to the path.
+                    $flavourlogoextension = pathinfo($flavour->look_logo, PATHINFO_EXTENSION);
+                    if (in_array($flavourlogoextension, ['svg', 'svgz'])) {
+                        // The theme_boost_union_pluginfile() function will look for a filepath and will extract the size from that.
+                        // If we add a path without an 'x' in it, it will then be interpreted by theme_boost_union_pluginfile()
+                        // as "no resize requested".
+                        // This mechanism is used for the normal logo as well.
+                        $flavourfilepath = '1/';
+
+                        // Otherwise, add a size to the path.
+                    } else {
+                        // Hide the requested size in the file path.
+                        $flavourfilepath = ((int)$maxwidth . 'x' . (int)$maxheight) . '/';
+                    }
+
                     // Compose the URL to the flavour's logo.
                     $overriddenlogourl = \core\url::make_pluginfile_url(
                         context_system::instance()->id,
                         'theme_boost_union',
                         'flavours_look_logo',
-                        $flavour->id,
-                        '/' . theme_get_revision(),
+                        $flavour->id . '/' . $flavourfilepath,
+                        theme_get_revision(),
                         '/' . $flavour->look_logo
                     );
 
@@ -222,11 +250,16 @@ class core_renderer extends core_renderer_intermediate {
                     // Remember this fact for subsequent runs of this function.
                     $hasoverriddenlogo = false;
                 }
+
+                // Otherwise, if no flavour applies to this page.
+            } else {
+                // Remember this fact for subsequent runs of this function.
+                $hasoverriddenlogo = false;
             }
         }
 
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
+        // If the overridden image has not been checked yet and if we are on MWP.
+        if ($alreadychecked == false && \theme_boost_union\local\mwp::extension_present() == true) {
             // Call the BU MWP class method only if the class and method exist.
             if (
                 class_exists('\\local_boost_union_mwp\\local\\branding') &&
@@ -263,7 +296,7 @@ class core_renderer extends core_renderer_intermediate {
             // It's not worth the overhead of detecting and serving 2 different images based on the device.
 
             // Hide the requested size in the file path.
-            $filepath = ((int) $maxwidth . 'x' . (int) $maxheight) . '/';
+            $filepath = ((int)$maxwidth . 'x' . (int)$maxheight) . '/';
         }
 
         // Use $CFG->themerev to prevent browser caching when the file changes.
@@ -296,8 +329,12 @@ class core_renderer extends core_renderer_intermediate {
         // multiple times during a page output.
         static $hasoverriddenlogo, $overriddenlogourl;
 
+        // Remember if the overridden logo has already been checked in a previous run of this function.
+        // This has to be a strict comparison as the check might have had a negative result as well.
+        $alreadychecked = ($hasoverriddenlogo !== null);
+
         // If the overridden logo has already been checked.
-        if ($hasoverriddenlogo != null) {
+        if ($alreadychecked == true) {
             // If there is an overridden logo.
             if ($hasoverriddenlogo == true) {
                 // Directly return the overridden logo.
@@ -351,11 +388,16 @@ class core_renderer extends core_renderer_intermediate {
                     // Remember this fact for subsequent runs of this function.
                     $hasoverriddenlogo = false;
                 }
+
+                // Otherwise, if no flavour applies to this page.
+            } else {
+                // Remember this fact for subsequent runs of this function.
+                $hasoverriddenlogo = false;
             }
         }
 
-        // If we are on MWP.
-        if (\theme_boost_union\local\mwp::extension_present() == true) {
+        // If the overridden image has not been checked yet and if we are on MWP.
+        if ($alreadychecked == false && \theme_boost_union\local\mwp::extension_present() == true) {
             // Call the BU MWP class method only if the class and method exist.
             if (
                 class_exists('\\local_boost_union_mwp\\local\\branding') &&
@@ -371,7 +413,7 @@ class core_renderer extends core_renderer_intermediate {
             }
         }
 
-        // Apparently, there isn't any overridden logo set. Let's continue to service the general compact logo.
+        // Apparently, there isn't any overridden logo set. Let's continue to serve the general compact logo.
         $logo = get_config('theme_boost_union', 'logocompact');
         if (empty($logo)) {
             return false;
